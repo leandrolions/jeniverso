@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#141215"><title>Una sorpresa</title>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#141215"><title>Una sorpresa</title>
 <style>*{box-sizing:border-box}body{margin:0;background:#141215;color:#fff7f0;font:17px/1.5 system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}main{width:min(100%,460px);text-align:center;border:1px solid #4c2a40;padding:32px 24px;background:#1d171e;border-radius:12px}h1{font-size:clamp(2.6rem,12vw,4.4rem);line-height:.9;letter-spacing:-.075em;margin:22px 0;color:#ff289d;font-weight:950}p{color:#d8cbd4}label{display:block;text-align:left;margin:25px 0 7px;font-weight:700;font-size:15px}input{width:100%;font:inherit;padding:15px;border:1px solid #ac648b;background:#141215;color:white;border-radius:5px}button{width:100%;padding:15px;margin-top:12px;border:0;background:#ff289d;color:#141215;font:inherit;font-weight:850;border-radius:5px;cursor:pointer}button:disabled{opacity:.65;cursor:wait}.status{min-height:1.5em;color:#ff89c7;font-size:14px}input:focus-visible,button:focus-visible{outline:3px solid #ff92c8;outline-offset:3px}.heart{color:#ff289d;font-size:2rem}.tiny{font-size:.8rem;text-transform:uppercase;letter-spacing:.18em}</style></head><body>
 <main><div class="heart" aria-hidden="true">♥</div><p class="tiny">Una sorpresa de Navidad</p><h1>REBEL<br>LOVE.</h1><p>Algo especial te espera. Usá la clave de tu tarjeta para descubrirlo.</p>
 <form id="unlock"><label for="password">Tu clave</label><input id="password" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="status"><button id="open" type="submit">Descubrir la sorpresa</button><p id="status" class="status" role="status" aria-live="polite"></p></form></main>
@@ -18,4 +18,10 @@ form.addEventListener("submit",async (e)=>{
   password.value="";const html=new TextDecoder().decode(plain);document.open();document.write(html);document.close();
  }catch(err){status.textContent=err.message==="HTTPS_REQUIRED"?"Abrí el enlace seguro (HTTPS) para continuar.":"La clave no es correcta. Probá otra vez.";button.disabled=false;password.focus();}
 });
+// A fragment is never included in the HTTP request. Remove it before unlocking.
+const suppliedKey=new URLSearchParams(location.hash.slice(1)).get("key");
+if(suppliedKey!==null){
+ history.replaceState(history.state,"",location.pathname+location.search);
+ if(suppliedKey.trim()){password.value=suppliedKey;form.requestSubmit();}
+}
 </script></body></html>
